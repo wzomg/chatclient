@@ -113,8 +113,8 @@
         const fetch = this.currentConversation.isGroup ? this.$http.getGroupHistoryMessages : this.$http.getSingleHistoryMessages
         fetch(params).then(res => {
           // console.log('历史消息：', res)
-          this.msgList = res.data.data.msgList
-          this.total = res.data.data.total
+          this.msgList = res.data.msgList
+          this.total = res.data.total
           this.isLoading = false
         })
       },

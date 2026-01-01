@@ -125,9 +125,9 @@
       /** 获取所有的好友 */
       async getMyFriends() {
         const uid = this.userInfo.uid
-        const {data, status} = await this.$http.getMyFriendsList(uid)
-        if (data.code === 2000 && (100 <= status <= 400)) {
-          let myFriendsList = data.data.myFriendsList
+        const res = await this.$http.getMyFriendsList(uid)
+        if (res.code === 2000) {
+          let myFriendsList = res.data.myFriendsList
           myFriendsList.forEach(item => {
             item.conversationType = conversationTypes.friend
             item.myNickname = this.userInfo.nickname
@@ -147,8 +147,7 @@
           saveMyFriendsToLocalStorage(saveLocalData)
           //重新更新一下分组人数的统计
           const uInfo = await this.$http.getUserInfo(this.userInfo.uid)
-          // console.log("获取所有的好友中当前登录的用户信息为：", uInfo.data.data.userInfo)
-          this.$store.dispatch('user/LOGIN', uInfo.data.data.userInfo)
+          this.$store.dispatch('user/LOGIN', uInfo.data.userInfo)
         }
       },
       changeCurrentConversation(item) {
@@ -181,7 +180,7 @@
         const params = {fenZuName: this.currClickFenZu, userId: this.userInfo.uid}
         await this.$http.deleteFenZu(params)
         const res = await this.$http.getUserInfo(this.userInfo.uid)
-        this.$store.dispatch('user/LOGIN', res.data.data.userInfo)
+        this.$store.dispatch('user/LOGIN', res.data.userInfo)
       },
       setEditFenZu() {
         this.currEditFenZu = this.currEditFenZuTo = this.currClickFenZu
@@ -191,7 +190,7 @@
           this.currEditFenZu = ''
           return this.$message({type: 'warning', message: '默认分组不能修改！'})
         }
-        const {data} = await this.$http.editFenZu({
+        const data = await this.$http.editFenZu({
           oldFenZu: this.currEditFenZu,
           newFenZu: this.currEditFenZuTo,
           userId: this.userInfo.uid
@@ -199,7 +198,7 @@
         if (data.code === 2000) {
           //重新更新用户信息
           const res = await this.$http.getUserInfo(this.userInfo.uid)
-          this.$store.dispatch('user/LOGIN', res.data.data.userInfo)
+          this.$store.dispatch('user/LOGIN', res.data.userInfo)
           this.$message({type: 'success', message: '修改成功！'})
         } else {
           this.$message({type: 'error', message: '修改失败！'})

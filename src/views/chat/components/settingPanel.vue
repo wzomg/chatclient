@@ -71,7 +71,7 @@
                 groupId: this.currentConversation.roomId,
                 userId: this.currentConversation.userId
               }).then(res => {
-                if (res.data.code === 2000) {
+                if (res.code === 2000) {
                   //发送 socket 通知该群的所有成员
                   this.$socket.emit('sendQuitGroup', this.currentConversation)
                   //重新获取我的群聊
@@ -127,4 +127,3 @@
     }
   }
 </style>
-

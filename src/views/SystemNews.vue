@@ -26,9 +26,9 @@
     methods: {
       async fetchMyValidateNews() {
         const userId = this.userInfo.uid
-        const {data} = await this.$http.getMyValidateMessageList(userId)
-        let validateMessageList = data.data.validateMessageList
-        if (data.code === 2000) {
+        const res = await this.$http.getMyValidateMessageList(userId)
+        let validateMessageList = res.data.validateMessageList
+        if (res.code === 2000) {
           this.validateNewsList = validateMessageList
         }
       },

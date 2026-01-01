@@ -307,9 +307,9 @@
        * 获取系统用户，比如发送验证消息的系统用户，然后加入会话列表
        */
       async sysUserJoinSocket() {
-        const {data} = await this.$http.getSysUsers()
-        const sysUserList = data.data.sysUsers
-        if (data.code === 2000) {
+        const res = await this.$http.getSysUsers()
+        const sysUserList = res.data.sysUsers
+        if (res.code === 2000) {
           sysUserList.forEach(item => {
             this.$store.dispatch('app/SET_SYS_USERS', sysUserList)
             const val = {

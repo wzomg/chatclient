@@ -81,9 +81,9 @@
     methods: {
       async fetchUser(params, loadMore) {
         try {
-          const {data} = await this.$http.preFetchUser(params)
-          if (data.code === 2000) {
-            const userList = data.data.userList
+          const res = await this.$http.preFetchUser(params)
+          if (res.code === 2000) {
+            const userList = res.data.userList
             // console.log("返回查询的用户列表为：", userList)
             if (loadMore) {
               this.searchList = [...this.searchList, ...userList]
@@ -104,9 +104,9 @@
       },
       async fetchGroup(params, loadMore) {
         try {
-          const {data} = await this.$http.preFetchGroup(params)
-          if (data.code === 2000) {
-            const groupList = data.data.groupList
+          const res = await this.$http.preFetchGroup(params)
+          if (res.code === 2000) {
+            const groupList = res.data.groupList
             // console.log("返回查询的群列表为：", groupList)
             groupList.forEach(item => {
               item.isGroup = true

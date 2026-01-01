@@ -92,25 +92,24 @@
           status: 0,
           validateType: 0
         }
-        await this.$http.getValidateMessage({ // 要用同步请求，否则会出错
+        const res = await this.$http.getValidateMessage({ // 要用同步请求，否则会出错
           roomId: validateSysUsr.sid + '-' + this.selectItem.uid,
           status: 0,  //未处理状态
           validateType: 0
-        }).then(res => {
-          let validateMessage = res.data.data.validateMessage
-          this.loading = false
-          this.showAdditionMessage = false
-          this.additionMessage = ''
-          if (validateMessage && validateMessage.roomId) {
-            this.$message({type: 'warning', message: '您已经向' + this.selectItem.username + '发送好友请求了，请勿重复操作！'})
-          } else {
-            this.$alert('验证消息发送成功！', '提示', {
-              confirmButtonText: '确定',
-              type: 'success'
-            })
-            this.$socket.emit('sendValidateMessage', val)
-          }
         })
+        let validateMessage = res.data.validateMessage
+        this.loading = false
+        this.showAdditionMessage = false
+        this.additionMessage = ''
+        if (validateMessage && validateMessage.roomId) {
+          this.$message({type: 'warning', message: '您已经向' + this.selectItem.username + '发送好友请求了，请勿重复操作！'})
+        } else {
+          this.$alert('验证消息发送成功！', '提示', {
+            confirmButtonText: '确定',
+            type: 'success'
+          })
+          this.$socket.emit('sendValidateMessage', val)
+        }
       },
       lookUserInfo(fInfo) {
         this.$eventBus.$emit('showUserProfile', {

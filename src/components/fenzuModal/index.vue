@@ -60,9 +60,9 @@
           newFenZuName: this.selectFenZu
         }
         const fenZuRes = await this.$http.modifyFriendFenZu(params)
-        if (fenZuRes.data.code === 2000) {
+        if (fenZuRes.code === 2000) {
           const res = await this.$http.getUserInfo(this.userInfo.uid)
-          this.$store.dispatch('user/LOGIN', res.data.data.userInfo)
+          this.$store.dispatch('user/LOGIN', res.data.userInfo)
           this.confirmLoading = false
         }
       },
@@ -115,4 +115,3 @@
     }
   }
 </style>
-

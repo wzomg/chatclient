@@ -25,7 +25,12 @@ Vue.component('full-calendar', fullCalendar.VueFullcalendar)
 Vue.use(new VueSocketIO({
   // debug: true,
   connection: ClientSocketIO.connect(process.env.SOCKET_URL, {
-    transports: ['websocket']
+    transports: ['websocket'],
+    reconnection: true,
+    reconnectionAttempts: 10,
+    reconnectionDelay: 1000,
+    reconnectionDelayMax: 5000,
+    autoConnect: true
   }),
 }))
 

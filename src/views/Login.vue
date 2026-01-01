@@ -1,6 +1,6 @@
 <template>
   <div class="login-page" :style="'background-image: url('+ bgUrl +')'">
-    <div class="ceshi" style="'marginTop': '30px'">
+    <div class="ceshi" style="margin-top: 30px">
       <el-alert :closable="false" show-icon title="测试账号密码" description="账号1：cc1218，密码1：123456 | 账号2：lt0623，密码2：123456"
                 type="success"/>
     </div>
@@ -141,15 +141,14 @@
         }
         // console.log("登录的请求参数为：", params)
         this.$http.login(params).then(res => {
-          // console.log("登录返回结果为：", res.data)
-          let {code, message, data} = res.data
+          let {code, message, data} = res
           // 验证码错误或失效重新获取验证码
           if (code === 1007) {
             this.loginInfo.cvCode = ''
             this.getCVCode()
             return
           }
-          if (res.status === 200 && code === 1000) {
+          if (code === 1000) {
             this.$message.success('登录成功！')
             this.$store.dispatch('user/LOGIN', data.userInfo)
             const redirect = this.$router.currentRoute.query.redirect
@@ -178,12 +177,12 @@
           return this.$message.error('两次输入的密码不一致')
         }
         this.$http.register(this.registerInfo).then(res => {
-          let {code, message} = res.data
+          let {code, message} = res
           if (code !== 1005) {
             this.$message.error(message)
             code === 1007 ? this.getCVCode() : ''
           } else if (code === 1005) {
-            this.$alert(`这是你的chat账号:${res.data.data.userCode}，你可以以此账号登录系统`, '注册成功')
+            this.$alert(`这是你的chat账号:${res.data.userCode}，你可以以此账号登录系统`, '注册成功')
             this.isLoginState = true
             this.getCVCode()
           }
@@ -192,7 +191,7 @@
       getCVCode() { // 获取验证码
         this.cvCodeIng = true
         this.$http.getCVCode().then(res => {
-          this.cvCode = res.data.data.code
+          this.cvCode = res.code
           this.$nextTick(() => {
             const currCanvas = this.isLoginState ? this.$refs.loginCanvas : this.$refs.registerCanvas
             createCanvas(this.cvCode, currCanvas, canvasImg, () => {

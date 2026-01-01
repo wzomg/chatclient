@@ -27,10 +27,10 @@
         if (this.currentConversation.conversationType === 'GROUP') {
           // console.log("会话消息为：", this.currentConversation)
           const groupId = this.currentConversation.groupInfo.gid
-          const {data} = await this.$http.getGroupInfo(groupId)
-          const groupInfo = data.data.users
+          const res = await this.$http.getGroupInfo(groupId)
+          const groupInfo = res.data.users
           // console.log("返回的用户信息为：", groupInfo)
-          if (data.code === 2000) {
+          if (res.code === 2000) {
             this.groupMembers = groupInfo
           }
         }

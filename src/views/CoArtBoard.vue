@@ -68,16 +68,7 @@
     props: ["currentconversation", "state", "webRtcType"],
     data() {
       return {
-        iceServers: {
-          iceServers: [
-            {
-              url: 'turn:xxxxx:3478', // xxxxx 为域名
-              credential: '123456', // 密码
-              username: 'admin' // 账号
-            },
-          ],
-          sdpSemantics:'plan-b'
-        },
+        iceServers: (() => { try { return JSON.parse(process.env.ICE_CONFIG) } catch (e) { return { iceServers: [], sdpSemantics: 'plan-b' } } })(),
         conversation: {},
         loading: false,
         loadingText: "呼叫中，请耐心等待...",

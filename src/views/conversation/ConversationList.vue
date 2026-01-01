@@ -103,14 +103,14 @@
           fenZuName: this.newFenZuName.trim(),
           userId: this.userInfo.uid
         }
-        const {data} = await this.$http.addNewFenZu(params)
-        if (data.code !== 2000) {
-          this.$message({message: data.message, type: warning})
+        const res = await this.$http.addNewFenZu(params)
+        if (res.code !== 2000) {
+          this.$message({message: res.message, type: warning})
         }
         this.newFenZuName = '' //重置其值为空
-        const res = await this.$http.getUserInfo(this.userInfo.uid)
+        const info = await this.$http.getUserInfo(this.userInfo.uid)
         this.isAdding = false
-        this.$store.dispatch('user/LOGIN', res.data.data.userInfo)
+        this.$store.dispatch('user/LOGIN', info.data.userInfo)
       },
       joinChatRoom() { // 发送websocket消息，将会话列表加入房间
         this.conversationList.forEach(item => {
@@ -181,4 +181,3 @@
     }
   }
 </style>
-

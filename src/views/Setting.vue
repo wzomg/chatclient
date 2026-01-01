@@ -177,28 +177,28 @@
           userId: this.userInfo.uid
         }
         this.fetching = true
-        const {data} = await this.$http.updateUserInfo(params)
-        if (data.code === 2000) {
-          const res = await this.$http.getUserInfo(this.userInfo.uid)
-          this.$store.dispatch('user/LOGIN', res.data.data.userInfo)
+        const res = await this.$http.updateUserInfo(params)
+        if (res.code === 2000) {
+          const info = await this.$http.getUserInfo(this.userInfo.uid)
+          this.$store.dispatch('user/LOGIN', info.data.userInfo)
           this.fetching = false
           this.$message({type: 'success', message: '修改成功！'})
         } else {
           this.fetching = false
           this.setUserSetting(this.userInfo)
-          this.$message({type: 'error', message: data.message})
+          this.$message({type: 'error', message: res.message})
         }
         this.setModify(undefined, false)
       },
       async updateUserPwd() {
         const params = Object.assign({}, this.pwdSetting, {userId: this.userInfo.uid})
-        const {data} = await this.$http.updateUserPwd(params)
-        if (data.code === 2000) {
+        const res = await this.$http.updateUserPwd(params)
+        if (res.code === 2000) {
           //重置为空
           this.pwdSetting.newPwd = this.pwdSetting.oldPwd = this.pwdSetting.reNewPwd = ''
-          this.$message({type: 'success', message: data.message})
+          this.$message({type: 'success', message: res.message})
         } else {
-          this.$message({type: 'warning', message: data.message})
+          this.$message({type: 'warning', message: res.message})
         }
       }
     },

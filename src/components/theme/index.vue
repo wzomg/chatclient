@@ -136,11 +136,10 @@
         formdata.append('file', file)
         await this.$http.uploadFile(formdata).then(res => {
           // console.log('上传文件结果：', res)
-          const {data} = res
-          if (data.code === 2000) {
-            this.customBgImgUrl = data.data.filePath
+          if (res.code === 2000) {
+            this.customBgImgUrl = res.data.filePath
             this.$store.dispatch('theme/SET_BG_IMG', 'custom')
-            this.$store.dispatch('theme/SET_CUSTOM_BG_IMG_URL', data.data.filePath)
+            this.$store.dispatch('theme/SET_CUSTOM_BG_IMG_URL', res.data.filePath)
           } else {
             this.$message({type: 'error', message: '上传图片失败！'})
           }
@@ -204,9 +203,9 @@
         bgColor,
       }).then(res => {
         // console.log("更新用户一些配置返回的结果：", res)
-        if (res.data.code === 2000) {
+        if (res.code === 2000) {
           //同时携带更新的用户信息来更新全局的userInfo，这样下次直接打开就可以看到效果了
-          this.$store.dispatch('user/LOGIN', res.data.data.userInfo)
+          this.$store.dispatch('user/LOGIN', res.data.userInfo)
           this.$message({message: "更新主题设置成功~", type: "success"})
         }
       })

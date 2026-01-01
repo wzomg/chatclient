@@ -36,16 +36,7 @@
           offerToReceiveAudio: 1,
           offerToReceiveVideo: 1
         },
-        iceServers: {
-          iceServers: [
-            {
-              url: 'turn:xxxxx:3478', // xxxxx 为域名
-              credential: '123456', // 密码
-              username: 'admin' // 账号
-            },
-          ],
-          sdpSemantics: 'plan-b'
-        },
+        iceServers: (() => { try { return JSON.parse(process.env.ICE_CONFIG) } catch (e) { return { iceServers: [], sdpSemantics: 'plan-b' } } })(),
       }
     },
     sockets: {
@@ -68,9 +59,11 @@
         this.onIce(data)
       },
       '1v1hangup'(data) {
-        this.localStream.getTracks().forEach(function (track) {
-          track.stop()
-        })
+        if (this.localStream && this.localStream.getTracks) {
+          this.localStream.getTracks().forEach(function (track) {
+            track.stop()
+          })
+        }
         this.$message({message: "聊天结束~", type: "warning"})
         this.peer.close()
         this.peer = null
@@ -84,9 +77,11 @@
       hangup() {
         // 挂断通话
         // 关闭摄像头
-        this.localStream.getTracks().forEach(function (track) {
-          track.stop()
-        })
+        if (this.localStream && this.localStream.getTracks) {
+          this.localStream.getTracks().forEach(function (track) {
+            track.stop()
+          })
+        }
         this.$message({message: "聊天结束~", type: "warning"})
         this.$socket.emit("1v1hangup", {...this.conversation, webRtcType: this.webRtcType})
         this.peer.close()

@@ -67,12 +67,12 @@
           holderName: this.userInfo.username,
           holderUserId: this.userInfo.uid
         }
-        const {data} = await this.$http.createGroup(params)
+        const res = await this.$http.createGroup(params)
         // console.log("创建群聊返回的结果为：", data)
         this.$eventBus.$emit('toggleCreateGroup', {show: false})
-        if (data.code === 2000) {
+        if (res.code === 2000) {
           this.$eventBus.$emit('createGroupSuccess')
-          this.$alert(`创建成功！群号是${data.data.groupCode}。`, '提示')
+          this.$alert(`创建成功！群号是${res.data.groupCode}。`, '提示')
         } else {
           this.$message({type: 'error', message: '创建群失败！'})
         }

@@ -88,7 +88,7 @@
               }).then(res => {
                 // 用户切换会话来阅读消息
                 // console.log("用户切换会话来阅读消息：", res)
-                if (res.status >= 400 || res.data.code !== 2000) return
+                if (res.code !== 2000) return
                 this.$socket.emit('isReadMsg', {
                   roomId: newVal.roomId,
                   status: true

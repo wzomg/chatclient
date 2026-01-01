@@ -3,6 +3,7 @@ import {Message} from 'element-ui'
 import {isProduction} from './index'
 import router from './../router'
 import {getCookie, setCookie, removeCookie} from './token'
+import {API_STATUS} from '@/const'
 
 let instance = axios.create({
   timeout: 700000,
@@ -28,44 +29,51 @@ instance.interceptors.request.use(
 // 验证码过期：1007，非法登录（token无效，解析异常）：1009
 instance.interceptors.response.use(
   response => {
-    if (response.data.code === 1000) {
+    const code = response.data.code
+    if (code === API_STATUS.LOGIN_SUCCESS) {
       setCookie(response.data.data.token)
     }
-    if (response.data.code === 2002) { // 未登录
-      Message({
-        message: '请先登录',
-        type: 'warning',
-        duration: 3000
-      })
-      router.push('/login')
-    } else if (response.data.code === 2003) {
-      Message({
-        message: '服务端错误，请稍后重试',
-        type: 'error',
-        duration: 3000
-      })
-    } else if (response.data.code === 1006) {
-      Message({
-        message: '登录过期',
-        type: 'warning',
-        duration: 3000
-      })
-      removeCookie()
-      router.push('/login')
-    } else if (response.data.code === 1007) {
-      Message({
-        message: '验证码过期！',
-        type: 'warning',
-        duration: 3000
-      })
-    } else if (response.data.code === 1009) {
-      Message({
-        message: '非法登录，请注意规范！',
-        type: 'error',
-        duration: 3000
-      })
+    switch (code) {
+      case API_STATUS.NOT_LOGIN:
+        Message({
+          message: '请先登录',
+          type: 'warning',
+          duration: 3000
+        })
+        router.push('/login')
+        break
+      case API_STATUS.SERVER_ERROR:
+        Message({
+          message: '服务端错误，请稍后重试',
+          type: 'error',
+          duration: 3000
+        })
+        break
+      case API_STATUS.USER_EXPIRED:
+        Message({
+          message: '登录过期',
+          type: 'warning',
+          duration: 3000
+        })
+        removeCookie()
+        router.push('/login')
+        break
+      case API_STATUS.CAPTCHA_EXPIRED:
+        Message({
+          message: '验证码过期！',
+          type: 'warning',
+          duration: 3000
+        })
+        break
+      case API_STATUS.ILLEGAL_TOKEN:
+        Message({
+          message: '非法登录，请注意规范！',
+          type: 'error',
+          duration: 3000
+        })
+        break
     }
-    return response
+    return response.data
   },
   error => {
     console.log('请求错误', error)
@@ -74,7 +82,11 @@ instance.interceptors.response.use(
       type: 'error',
       duration: 3000
     })
-    return Promise.reject(error)
+    return Promise.reject({
+      code: null,
+      message: '网络超时！',
+      error
+    })
   }
 )
 

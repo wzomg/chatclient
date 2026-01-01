@@ -66,9 +66,9 @@
     methods: {
       async getMyGroup() {
         const userName = this.userInfo.username
-        const {data, status} = await this.$http.getMyGroupList(userName)
-        if (data.code === 2000 && (100 <= status <= 400)) {
-          let myGroupList = data.data.myGroupList
+        const res = await this.$http.getMyGroupList(userName)
+        if (res.code === 2000) {
+          let myGroupList = res.data.myGroupList
           // console.log("返回结果的群聊列表为：", myGroupList)
           myGroupList.forEach(item => {
             item.conversationType = conversationTypes.group

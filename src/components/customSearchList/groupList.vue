@@ -102,7 +102,7 @@
           status: 0, //未处理状态
           validateType: 1
         }).then(res => {
-          let validateMessage = res.data.data.validateMessage
+          let validateMessage = res.data.validateMessage
           // console.log("查询到的验证消息为：", validateMessage)
           this.loading = false
           this.showAdditionMessage = false

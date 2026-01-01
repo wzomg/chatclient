@@ -6,7 +6,8 @@ Vue.use(Router)
 
 const router = new Router({
   mode: 'history',
-  // base: '/frontend/', //编译打包时才去掉这个注释，配置 nginx 访问相对路径的目录文件夹
+  base: process.env.BASE || '/',
+  scrollBehavior: () => ({ x: 0, y: 0 }),
   routes: [
     {
       path: '/',

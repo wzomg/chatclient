@@ -40,7 +40,7 @@
     mounted() {
       this.$http.getFaceImages().then(res => {
         // console.log("获取的头像图片为：", res)
-        this.avatarList = res.data.data.files
+        this.avatarList = res.data.files
       })
     },
   }

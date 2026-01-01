@@ -134,12 +134,10 @@
     methods: {
       async lookUserInfo(uid) {
         let friendInfo = {}
-        await this.$http.getUserInfo(uid).then(res => {
-          // console.log("查询返回的用户信息为：", res.data.data.userInfo)
-          if (res.data.code === 2000) {
-            friendInfo = res.data.data.userInfo
-          }
-        })
+        const res = await this.$http.getUserInfo(uid)
+        if (res.code === 2000) {
+          friendInfo = res.data.userInfo
+        }
         this.$eventBus.$emit('showUserProfile', {
           show: true,
           data: {

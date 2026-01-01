@@ -38,12 +38,10 @@
         this.$emit('remove')
       },
       async viewProfile() {
-        await this.$http.getUserInfo(this.conversation.id).then(res => {
-          // console.log("查询返回的用户信息为：", res.data.data.userInfo)
-          if (res.data.code === 2000) {
-            this.friendInfo = res.data.data.userInfo
-          }
-        })
+        const res = await this.$http.getUserInfo(this.conversation.id)
+        if (res.code === 2000) {
+          this.friendInfo = res.data.userInfo
+        }
         this.$eventBus.$emit('showUserProfile', {
           show: true,
           data: {
@@ -71,7 +69,7 @@
         this.$emit('hiddenMenu')
       },
       async deleteFriend() {
-        const {data} = await this.$http.deleteGoodFriend({
+        const data = await this.$http.deleteGoodFriend({
           userM: this.userInfo.uid,
           userY: this.conversation.id,
           roomId: this.conversation.roomId

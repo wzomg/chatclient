@@ -297,11 +297,10 @@
         formdata.append('file', file)
         this.$http.uploadFile(formdata).then(res => {
           // console.log('上传文件结果：', res)
-          const {data} = res
-          if (data.code === 2000) {
+          if (res.code === 2000) {
             this.getUploadResult({
               status: uploadStatusMap.complete,
-              data: {key: data.data.filePath, type: 'img', name: file.name},
+              data: {key: res.data.filePath, type: 'img', name: file.name},
               guid
             })
           } else {
@@ -329,8 +328,8 @@
           time: fromatTime(new Date())
         }
         await this.$http.filterMessage(checkSensitiveMessage).then(res => {
-          if (res.data.code === 2000) {
-            mText = res.data.data.message
+          if (res.code === 2000) {
+            mText = res.data.message
           }
         })
         const newMessage = {
@@ -369,28 +368,26 @@
           pageSize: this.pageSize
         }
         if (conversationType === conversationTypes.friend) {
-          const {data, status} = await this.$http.getRecentSingleMessages(params)
-          // console.log("获取最近的单聊信息返回结果为：", data)
+          const res = await this.$http.getRecentSingleMessages(params)
           this.setLoading(false)
-          if (data.code === 2000 && status === 200) {
+          if (res.code === 2000) {
             this.isLoading = false
-            // reverse() 会改变原数组，并且当前作用域的对象都会改变
-            data.data.recentMessage.reverse()
-            this.messages = [...data.data.recentMessage, ...this.messages]
-            if (data.data.recentMessage.length < this.pageSize) {
+            res.data.recentMessage.reverse()
+            this.messages = [...res.data.recentMessage, ...this.messages]
+            if (res.data.recentMessage.length < this.pageSize) {
               this.hasMore = false
               return
             }
             this.pageIndex++
           }
         } else if (conversationType === conversationTypes.group) {
-          const {data, status} = await this.$http.getRecentGroupMessages(params)
+          const res = await this.$http.getRecentGroupMessages(params)
           this.setLoading(false)
           this.isLoading = false
-          if (data.code === 2000 && status === 200) {
-            data.data.recentGroupMessages.reverse()
-            this.messages = [...data.data.recentGroupMessages, ...this.messages]
-            if (data.data.recentGroupMessages.length < this.pageSize) {
+          if (res.code === 2000) {
+            res.data.recentGroupMessages.reverse()
+            this.messages = [...res.data.recentGroupMessages, ...this.messages]
+            if (res.data.recentGroupMessages.length < this.pageSize) {
               this.hasMore = false
               return
             }

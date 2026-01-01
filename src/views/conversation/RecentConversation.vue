@@ -65,11 +65,11 @@
         const recentFriendIdsStr = window.localStorage.getItem('coMessager-recentConversation-friend') || ''
         // console.log("recentFriendIdsStr：", recentFriendIdsStr)
         const recentFriendIds = arrUnique(recentFriendIdsStr.split(',')).filter(item => item) // 去重
-        const {data} = await this.$http.getRecentConversationList({
+        const res = await this.$http.getRecentConversationList({
           userId: this.userInfo.uid,
           recentFriendIds
         })
-        const list = data.data.singleRecentConversationList
+        const list = res.data.singleRecentConversationList
         const myId = this.userInfo.uid
         // console.log("最近会话列表为：", list)
         // console.log("登录用户的uid为：", myId)
@@ -110,9 +110,9 @@
           reqArr.push(req)
         })
         // console.log("获取最后一条消息reqArr：", reqArr)
-        Promise.all(reqArr).then(res => {
-          const lastNewsArr = res.map(item => {
-            return item.data.data.singleLastMessage
+        Promise.all(reqArr).then(arr => {
+          const lastNewsArr = arr.map(item => {
+            return item.data.singleLastMessage
           })
           const lastNewsMap = lastNewsArr.reduce((map, item) => {
             if (item && item.roomId) map[item.roomId] = item
@@ -136,8 +136,8 @@
           userId: this.userInfo.uid,
           groupIds: recentGroupIds
         }).then(res => {
-          if (res.data.code === 2000) {
-            const groupList = res.data.data.recentGroups
+          if (res.code === 2000) {
+            const groupList = res.data.recentGroups
             groupList.forEach(item => {
               item.conversationType = 'GROUP'
               item.isGroup = true
@@ -151,7 +151,7 @@
             })
             Promise.all(reqArr).then(res => {
               const lastNewsArr = res.map(item => {
-                return item.data.data.groupLastMessage
+                return item.data.groupLastMessage
               })
               const lastNewsMap = lastNewsArr.reduce((map, item) => {
                 if (item && item.roomId) map[item.roomId] = item
